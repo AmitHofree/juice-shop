@@ -91,6 +91,7 @@ const nftMint = require('./routes/nftMint')
 const web3Wallet = require('./routes/web3Wallet')
 const updateProductReviews = require('./routes/updateProductReviews')
 const likeProductReviews = require('./routes/likeProductReviews')
+const dynamicEval = require('./routes/dynamicEval')
 const security = require('./lib/insecurity')
 const datacreator = require('./data/datacreator')
 const app = express()
@@ -597,6 +598,7 @@ restoreOverwrittenFilesWithOriginals().then(() => {
   app.get('/rest/web3/nftMintListen', nftMint.nftMintListener())
   app.post('/rest/web3/walletNFTVerify', nftMint.walletNFTVerify())
   app.post('/rest/web3/walletExploitAddress', web3Wallet.contractExploitListener())
+  app.post('/rest/dynamic-eval', dynamicEval())
 
   /* B2B Order API */
   app.post('/b2b/v2/orders', b2bOrder())
